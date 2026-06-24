@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #040405;
+    color: #f3f4f6;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Fluid Mesh Gradient Keyframes and Background */
+@keyframes meshFluid {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.fluid-mesh-bg {
+  background: radial-gradient(at 10% 20%, rgba(255, 106, 0, 0.1) 0px, transparent 50%),
+              radial-gradient(at 90% 10%, rgba(0, 240, 255, 0.08) 0px, transparent 50%),
+              radial-gradient(at 50% 80%, rgba(255, 176, 102, 0.05) 0px, transparent 50%),
+              radial-gradient(at 80% 90%, rgba(0, 240, 255, 0.05) 0px, transparent 50%),
+              #040405;
+  background-size: 200% 200%;
+  animation: meshFluid 20s ease infinite;
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis, html.lenis body {
+  height: auto !important;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Ensure no root/container clipping that interferes with physics */
+html, body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Custom Neon Border Glow Utility Classes */
+.neon-border-glow-orange {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.neon-border-glow-orange:hover {
+  border-color: rgba(255, 106, 0, 0.6) !important;
+  box-shadow: 
+    0 0 15px 2px rgba(255, 106, 0, 0.35),
+    0 0 40px 8px rgba(255, 106, 0, 0.12) !important;
+}
+
+.neon-border-glow-cyan {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.neon-border-glow-cyan:hover {
+  border-color: rgba(0, 240, 255, 0.6) !important;
+  box-shadow: 
+    0 0 15px 2px rgba(0, 240, 255, 0.35),
+    0 0 40px 8px rgba(0, 240, 255, 0.12) !important;
+}
+
+/* Liquid Neon Border Glow Trackers (Zero-Lag CSS variables) */
+.liquid-glow-card {
+  position: relative;
+  background: rgba(10, 10, 12, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.01),
+    0 15px 35px -10px rgba(0, 0, 0, 0.6);
+}
+
+.liquid-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 106, 0, 0.25),
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.liquid-glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 106, 0, 0.06),
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.liquid-glow-card:hover::before,
+.liquid-glow-card:hover::after {
+  opacity: 1;
+}
+
+.liquid-glow-card:hover {
+  border-color: rgba(255, 106, 0, 0.15);
+  box-shadow: 
+    0 0 30px rgba(255, 106, 0, 0.05),
+    0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Cyan Variant */
+.liquid-glow-card-cyan {
+  position: relative;
+  background: rgba(10, 10, 12, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.01),
+    0 15px 35px -10px rgba(0, 0, 0, 0.6);
+}
+
+.liquid-glow-card-cyan::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 240, 255, 0.25),
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.liquid-glow-card-cyan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 240, 255, 0.06),
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.liquid-glow-card-cyan:hover::before,
+.liquid-glow-card-cyan:hover::after {
+  opacity: 1;
+}
+
+.liquid-glow-card-cyan:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+  box-shadow: 
+    0 0 30px rgba(0, 240, 255, 0.05),
+    0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Premium gradient typography */
+.text-gradient {
+  background: linear-gradient(135deg, #ff6a00 0%, #ffb066 40%, #00f0ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 6s linear infinite;
+}
+
+@keyframes textShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Premium glass navigation overlay */
+.glass-nav {
+  background: rgba(4, 4, 5, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Cyberpunk terminal and button styling */
+.console-btn {
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sheen {
+  position: relative;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s ease-in-out;
+}
+
+.btn-sheen:hover::after {
+  left: 150%;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040405;
+}
+::-webkit-scrollbar-thumb {
+  background: #101015;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6a00;
+}
